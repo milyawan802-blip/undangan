@@ -5,71 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Undangan Kami</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins&display=swap" rel="stylesheet">
+
 <style>
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: #f5f5f5;
     margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #0f0f0f;
+    color: white;
+    text-align: center;
 }
 
-.container {
-    padding: 30px;
-}
-
-h1 {
-    font-size: 32px;
-    color: #333;
-}
-
-.nama {
-    font-size: 26px;
-    margin: 20px 0;
-    color: #b48c5a;
-}
-
-.card {
-    background: white;
-    margin: 20px auto;
-    padding: 20px;
-    max-width: 400px;
-    border-radius: 10px;
-    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+/* OPENING */
+#cover {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#000, #1a1a1a);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 10;
 }
 
 button {
-    padding: 10px 20px;
+    padding: 12px 25px;
     border: none;
-    background: #b48c5a;
-    color: white;
-    border-radius: 5px;
+    background: gold;
+    color: black;
+    font-weight: bold;
+    border-radius: 30px;
     cursor: pointer;
+}
+
+/* CONTENT */
+.section {
+    padding: 60px 20px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    margin: 10px 0;
+}
+
+.nama {
+    font-size: 28px;
+    color: gold;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 400px;
+    border-radius: 15px;
+}
+
+img {
+    width: 200px;
+    border-radius: 15px;
+    margin-top: 20px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
-    <h1>Undangan</h1>
+<!-- COVER -->
+<div id="cover">
+    <h2>Undangan</h2>
+    <p>Kepada Yth. Tamu Undangan</p>
+    <button onclick="buka()">Buka Undangan</button>
+</div>
+
+<!-- MUSIK -->
+<audio id="musik" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- CONTENT -->
+<div class="section">
+    <h1>Undangan Pernikahan</h1>
 
     <div class="nama">
-        Deky & Cece
+        Gede & Pasangan
     </div>
 
+    <img src="https://picsum.photos/300/400" alt="foto">
+
     <div class="card">
-        <p>Kami mengundang Anda ke acara kami</p>
-        <p><b>Segera</b></p>
+        <p>Dengan hormat kami mengundang Anda</p>
+        <p><b>Sabtu, 20 Juli 2026</b></p>
         <p>Bali</p>
     </div>
 
-    <button onclick="bukaMaps()">Lihat Lokasi</button>
+    <div class="card">
+        <p id="countdown"></p>
+    </div>
+
+    <button onclick="maps()">Lihat Lokasi</button>
 </div>
 
 <script>
-function bukaMaps(){
-    window.open("https://maps.app.goo.gl/i6uC9nrFy78Kd8CCA");
+function buka(){
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("musik").play();
 }
+
+// MAPS
+function maps(){
+    window.open("https://maps.app.goo.gl/uCjhHdjKMGuk6ZLJA");
+}
+
+// COUNTDOWN
+let tgl = new Date("July 20, 2026 10:00:00").getTime();
+
+setInterval(function(){
+    let now = new Date().getTime();
+    let sisa = tgl - now;
+
+    let hari = Math.floor(sisa / (1000*60*60*24));
+    let jam = Math.floor((sisa % (1000*60*60*24)) / (1000*60*60));
+    
+    document.getElementById("countdown").innerHTML =
+    hari + " hari " + jam + " jam lagi";
+},1000);
 </script>
 
 </body>
